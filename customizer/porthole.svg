@@ -1,0 +1,47 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="ph-brass" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#f6d58a"/>
+      <stop offset=".45" stop-color="#c8913c"/>
+      <stop offset="1" stop-color="#5a3a12"/>
+    </radialGradient>
+    <linearGradient id="ph-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030a1c"/>
+      <stop offset=".62" stop-color="#0b2347"/>
+      <stop offset=".63" stop-color="#05324a"/>
+      <stop offset="1" stop-color="#021422"/>
+    </linearGradient>
+    <clipPath id="ph-glass"><circle cx="120" cy="120" r="70"/></clipPath>
+  </defs>
+  <circle cx="120" cy="120" r="104" fill="url(#ph-brass)"/>
+  <circle cx="120" cy="120" r="104" fill="none" stroke="#2b1a06" stroke-width="3"/>
+  <circle cx="120" cy="120" r="80" fill="#3a250b"/>
+  <circle cx="120" cy="120" r="76" fill="url(#ph-brass)" opacity=".75"/>
+  <g fill="#3a250b">
+    <circle cx="120" cy="26" r="6"/><circle cx="186.5" cy="53.5" r="6"/><circle cx="214" cy="120" r="6"/><circle cx="186.5" cy="186.5" r="6"/>
+    <circle cx="120" cy="214" r="6"/><circle cx="53.5" cy="186.5" r="6"/><circle cx="26" cy="120" r="6"/><circle cx="53.5" cy="53.5" r="6"/>
+  </g>
+  <g fill="#f8e2a8" opacity=".55">
+    <circle cx="118" cy="24" r="2"/><circle cx="184.5" cy="51.5" r="2"/><circle cx="212" cy="118" r="2"/><circle cx="184.5" cy="184.5" r="2"/>
+    <circle cx="118" cy="212" r="2"/><circle cx="51.5" cy="184.5" r="2"/><circle cx="24" cy="118" r="2"/><circle cx="51.5" cy="51.5" r="2"/>
+  </g>
+  <g clip-path="url(#ph-glass)">
+    <rect x="40" y="40" width="160" height="160" fill="url(#ph-sky)"/>
+    <circle cx="150" cy="86" r="13" fill="#e8f4ff"/>
+    <circle cx="156" cy="82" r="12" fill="#0b2347" opacity=".9"/>
+    <g fill="#bfe6ff"><circle cx="82" cy="72" r="1.6"/><circle cx="104" cy="92" r="1.2"/><circle cx="124" cy="64" r="1.4"/><circle cx="70" cy="100" r="1"/></g>
+    <rect x="40" y="134" width="160" height="2" fill="#00e5ff" opacity=".55"/>
+    <path d="M94 133 l10 -26 l0 26 z" fill="#d9e9f5"/><path d="M106 133 l0 -22 l12 22 z" fill="#9fc3dd"/>
+    <path d="M88 134 h34 l-6 7 h-22 z" fill="#1b0f05"/>
+    <g fill="none" stroke="#00e5ff" stroke-linecap="round">
+      <path d="M30 152 q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke-width="3" opacity=".8">
+        <animateTransform attributeName="transform" type="translate" values="0 0;-60 0" dur="5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M30 172 q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke-width="3" opacity=".45">
+        <animateTransform attributeName="transform" type="translate" values="-60 0;0 0" dur="7s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <path d="M58 70 Q90 50 120 56" stroke="#ffffff" stroke-width="6" fill="none" opacity=".12" stroke-linecap="round"/>
+  </g>
+  <circle cx="120" cy="120" r="70" fill="none" stroke="#1b0f05" stroke-width="4"/>
+</svg>

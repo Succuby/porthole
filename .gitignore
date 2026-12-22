@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+logs/
+config.json
+*.tmp
+stop.flag
+assets/user/
+assets/horde.png
+*.exe
+dist/
+preview/*.png
+!preview/custom.png

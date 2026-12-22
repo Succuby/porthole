@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Porthole: make your own skin for a 3.5 inch USB PC monitor screen. Drag and drop pictures and GIFs, place your own CPU, GPU, RAM and VRAM bars, pick the colours, send it to the screen.">
+  <meta name="theme-color" content="#030711">
+  <meta name="color-scheme" content="dark">
+  <title>Porthole // skin maker for 3.5" screens</title>
+  <link rel="icon" href="porthole.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="customizer.css?v=1">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="back" id="back" href="/">&larr; Back to the bay</a>
+    <span class="case">#BB-18 // Wanted // Lookout</span>
+  </nav>
+
+  <header class="masthead">
+    <img class="logo" src="porthole.svg" alt="" width="86" height="86">
+    <div>
+      <p class="eyebrow">3.5" USB screen &middot; skin maker</p>
+      <h1>Porthole</h1>
+      <p class="lede">Your PC's window to the sea. Drop in your own pictures and GIFs, place the bars where you want them, colour them, and send it to the little screen.</p>
+    </div>
+  </header>
+
+  <main class="maker">
+    <!-- left: add things -->
+    <aside class="panel tools" aria-label="Add to the skin">
+      <h2>Add</h2>
+      <div class="drop" id="dropBg" tabindex="0" role="button" aria-label="Choose a background picture or GIF">
+        <strong>Background</strong>
+        <span>Drop a picture or GIF, or click</span>
+      </div>
+      <div class="drop" id="dropSticker" tabindex="0" role="button" aria-label="Add a sticker picture or GIF">
+        <strong>Sticker</strong>
+        <span>Small picture or GIF you can move</span>
+      </div>
+      <input type="file" id="fileBg" accept="image/*" hidden>
+      <input type="file" id="fileSticker" accept="image/*" hidden>
+      <div class="addgrid">
+        <button class="btn" data-add="bar">+ Bar</button>
+        <button class="btn" data-add="vbar">+ Tall bar</button>
+        <button class="btn" data-add="clock">+ Clock</button>
+        <button class="btn" data-add="date">+ Date</button>
+        <button class="btn" data-add="value">+ Value</button>
+        <button class="btn" data-add="label">+ Text</button>
+      </div>
+
+      <h2>Start from</h2>
+      <div class="presets" id="presets"></div>
+
+      <h2>Layers</h2>
+      <ol class="layers" id="layers"></ol>
+    </aside>
+
+    <!-- middle: the screen -->
+    <section class="stagewrap" aria-label="Screen preview">
+      <div class="bezel">
+        <div class="stage" id="stage" tabindex="0" aria-label="Screen, 320 by 480 pixels. Drag items to move them; arrow keys nudge the selected item.">
+          <img class="bgimg" id="bgimg" alt="" hidden>
+          <div id="items"></div>
+          <div class="dropveil" id="dropveil">
+            <div class="zone" data-zone="bg">Drop here<br><strong>Background</strong></div>
+            <div class="zone" data-zone="sticker">Drop here<br><strong>Sticker</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="stagebar">
+        <label><input type="checkbox" id="snap" checked> Snap to 4 px</label>
+        <label><input type="checkbox" id="grid"> Grid</label>
+        <span id="pos" class="mono">320 &times; 480</span>
+      </div>
+      <p class="hint" id="gifhint" hidden>A GIF that fills the whole screen plays slowly on the device (about one frame every 3 seconds: the screen only takes ~100 KB/s). Small GIF stickers play smoothly.</p>
+    </section>
+
+    <!-- right: properties -->
+    <aside class="panel props" aria-label="Properties">
+      <h2 id="propTitle">Background</h2>
+      <div id="propBody"></div>
+    </aside>
+  </main>
+
+  <section class="panel send" aria-labelledby="h-send">
+    <h2 id="h-send">Put it on the screen</h2>
+    <div class="sendrow">
+      <button class="btn btn--big" id="btnSend">Send to my screen</button>
+      <span class="pill" id="appPill">Looking for the Porthole app&hellip;</span>
+    </div>
+    <div class="sendrow">
+      <button class="btn" id="btnSave">Download skin (.json)</button>
+      <button class="btn" id="btnOpen">Open a skin&hellip;</button>
+      <input type="file" id="fileSkin" accept=".json,application/json" hidden>
+      <button class="btn btn--quiet" id="btnClear">Start empty</button>
+    </div>
+    <p class="meta" id="sendMsg" role="status"></p>
+  </section>
+
+  <section class="panel get" id="get" aria-labelledby="h-get">
+    <h2 id="h-get">Get the app</h2>
+    <p>Porthole runs the 3.5" USB "PC monitor" screens sold as <em>Turing Smart Screen</em> / UsbMonitor (USB <code>1A86:5722</code>, 320&times;480). It replaces the vendor app.</p>
+    <a class="btn btn--big" href="https://github.com/Succuby/porthole/releases/latest/download/Porthole.zip">Download Porthole.zip</a>
+    <p class="meta">Windows 10/11 &middot; needs Python 3.10+ &middot; <a href="https://github.com/Succuby/porthole" target="_blank" rel="noopener">Source on GitHub (MIT)</a></p>
+    <ol class="steps">
+      <li>Close the screen's own app (UsbMonitor). Only one program can use the screen.</li>
+      <li>Unzip, then double-click <code>launcher.exe</code>. It installs what Python needs and starts the screen.</li>
+      <li>Make a skin here and press <strong>Send to my screen</strong>. Or open <code>http://127.0.0.1:18850/</code> on the same PC.</li>
+    </ol>
+    <p class="meta">Chrome or Edge may ask to let this page reach devices on your network the first time you send: that is the Porthole app on your own PC. If sending is blocked, download the skin and pick it in the launcher with <em>Custom skin&hellip;</em>.</p>
+  </section>
+
+  <footer class="foot">Porthole &middot; open source (MIT) &middot; <a href="https://github.com/Succuby/porthole">github.com/Succuby/porthole</a></footer>
+
+  <script src="customizer.js?v=1"></script>
+</body>
+</html>

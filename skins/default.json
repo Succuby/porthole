@@ -1,0 +1,16 @@
+{
+  "porthole": 1,
+  "name": "Night watch",
+  "background": { "color": "#06101f", "image": "", "fit": "fill" },
+  "widgets": [
+    { "type": "text", "source": "clock", "x": 16, "y": 28, "w": 288, "h": 80, "size": 96, "font": "pixel", "color": "#8fe8b8", "align": "center", "shadow": true },
+    { "type": "text", "source": "day", "x": 16, "y": 112, "w": 288, "h": 26, "size": 26, "font": "pixel", "color": "#00e5ff", "align": "center", "shadow": true },
+    { "type": "text", "source": "date", "x": 16, "y": 138, "w": 288, "h": 22, "size": 22, "font": "pixel", "color": "#5f86a8", "align": "center", "shadow": true },
+    { "type": "bar", "metric": "cpu", "label": "CPU", "x": 20, "y": 212, "w": 280, "h": 16, "style": "segments", "segments": 20, "color": "#3ddc84", "track": "#0f2233", "autocolor": true, "text": "#e6eef6", "size": 22, "font": "pixel", "show_label": true, "show_value": true, "shadow": true },
+    { "type": "bar", "metric": "gpu", "label": "GPU", "x": 20, "y": 270, "w": 280, "h": 16, "style": "segments", "segments": 20, "color": "#3ddc84", "track": "#0f2233", "autocolor": true, "text": "#e6eef6", "size": 22, "font": "pixel", "show_label": true, "show_value": true, "shadow": true },
+    { "type": "bar", "metric": "ram", "label": "RAM", "x": 20, "y": 328, "w": 280, "h": 16, "style": "segments", "segments": 20, "color": "#3ddc84", "track": "#0f2233", "autocolor": true, "text": "#e6eef6", "size": 22, "font": "pixel", "show_label": true, "show_value": true, "shadow": true },
+    { "type": "bar", "metric": "vram", "label": "VRAM", "x": 20, "y": 386, "w": 280, "h": 16, "style": "segments", "segments": 20, "color": "#3ddc84", "track": "#0f2233", "autocolor": true, "text": "#e6eef6", "size": 22, "font": "pixel", "show_label": true, "show_value": true, "shadow": true },
+    { "type": "text", "source": "down", "x": 20, "y": 434, "w": 140, "h": 24, "size": 20, "font": "pixel", "color": "#00e5ff", "align": "left", "shadow": true },
+    { "type": "text", "source": "up", "x": 160, "y": 434, "w": 140, "h": 24, "size": 20, "font": "pixel", "color": "#e7c368", "align": "right", "shadow": true }
+  ]
+}
